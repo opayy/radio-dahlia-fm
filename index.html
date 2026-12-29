@@ -347,8 +347,36 @@
 .prog-dot.aktif { background:#fff; transform:scale(1.35); }
 @media (max-width:700px) { .prog-slide { flex-basis:88%; } }
 </style>
-</head>
-<body>
+
+<style>
+  .tombol-suara { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;
+    padding:14px 22px; border:0; border-radius:40px; background:#e11d2a; color:#fff;
+    font:700 16px 'Poppins',Arial,sans-serif; white-space:nowrap; cursor:pointer; }
+</style>
+<script>
+  window.addEventListener('load', function () {
+    var kotak = document.querySelector('.video');
+    var frame = kotak && kotak.querySelector('iframe');
+    if (!frame) return;
+
+    var tombol = document.createElement('button');
+    tombol.className = 'tombol-suara';
+    tombol.textContent = '🔊 Putar dengan Suara';
+    kotak.appendChild(tombol);
+
+    tombol.onclick = function () {
+      var url = new URL(frame.src);
+      url.searchParams.set('autoplay', 'true');
+      url.searchParams.set('muted', 'false');
+      frame.allow = 'autoplay; fullscreen';
+      frame.src = url.toString();
+      tombol.remove();
+    };
+  });
+</script>
+  </head>
+  
+  <body>
 
 <header>
      <a class="logo" href="#beranda"><img src="logo-dahlia.jpg.png" alt="Radio Dahlia FM Bandung"></a>
